@@ -1,0 +1,113 @@
+<form id="controls" class="grid grid-cols-[max-content_1fr_max-content] items-center gap-x-3 gap-y-1.5 border border-[#333] bg-[#1a1a1a] p-4">
+  <fieldset class="col-span-full contents">
+    <legend class="col-span-full mt-2 p-0 text-[11px] uppercase tracking-[0.1em] text-[var(--accent)] first:mt-0">image</legend>
+    <label for="src" class="justify-self-end text-[var(--muted)]">source</label>
+    <select id="src" class="border border-[#444] bg-[#222] px-2 py-1 text-[13px] text-[var(--fg)]">
+      <option value="images/mona.jpg">portrait</option>
+      <option value="images/sunflower.jpg">flower</option>
+      <option value="images/beach.jpg" selected>beach</option>
+      <option value="images/macro.jpg">macro</option>
+      <option value="images/portrait.jpg">portrait 2</option>
+    </select>
+    <span></span>
+    <span class="justify-self-end text-[var(--muted)]">upload</span>
+    <div class="col-span-2 flex min-w-0 items-center gap-2.5">
+      <input id="upload" type="file" accept="image/*" hidden />
+      <button type="button" id="upload-open" class="cursor-pointer border border-[#444] bg-[#222] px-2 py-1 text-[13px] text-[var(--fg)] hover:border-[var(--accent)]">file...</button>
+      <span id="upload-caption" class="min-w-0 overflow-hidden text-ellipsis whitespace-nowrap text-[12px] text-[var(--muted)]">built-in</span>
+    </div>
+    <span></span>
+  </fieldset>
+
+  <fieldset class="col-span-full contents">
+    <legend class="col-span-full mt-2 p-0 text-[11px] uppercase tracking-[0.1em] text-[var(--accent)]">noise</legend>
+    <span class="justify-self-end text-[var(--muted)]">type</span>
+    <div class="col-span-2 flex flex-wrap items-center gap-3">
+      <label class="inline-flex items-center gap-1.5 text-[var(--muted)]"><input type="radio" name="noise-type" id="noise-fractal" value="fractal" checked /> fractalNoise</label>
+      <label class="inline-flex items-center gap-1.5 text-[var(--muted)]"><input type="radio" name="noise-type" id="noise-turbulence" value="turbulence" /> turbulence</label>
+    </div>
+    <label for="freq" class="justify-self-end text-[var(--muted)]">frequency</label>
+    <input id="freq" type="range" min="0.01" max="2" step="0.01" value="0.53" />
+    <span class="val" data-for="freq">0.53</span>
+    <span class="justify-self-end text-[var(--muted)]">scale</span>
+    <div class="col-span-2 flex flex-wrap items-center gap-3">
+      <label class="inline-flex items-center gap-1.5 text-[var(--muted)]"><input type="radio" name="noise-scale" id="noise-scale-screen" value="screen" checked /> screen</label>
+      <label class="inline-flex items-center gap-1.5 text-[var(--muted)]"><input type="radio" name="noise-scale" id="noise-scale-width" value="width" /> width</label>
+    </div>
+    <label for="noise-fisheye" class="justify-self-end text-[var(--muted)]">fisheye</label>
+    <input id="noise-fisheye" type="range" min="0" max="1" step="0.01" value="0" />
+    <span class="val" data-for="noise-fisheye">0.00</span>
+    <label for="bands" class="justify-self-end text-[var(--muted)]">bands</label>
+    <input id="bands" type="range" min="2" max="16" step="1" value="2" />
+    <span class="val" data-for="bands">2</span>
+    <label for="band-overlap" class="justify-self-end text-[var(--muted)]">band overlap</label>
+    <input id="band-overlap" type="range" min="0" max="1" step="0.01" value="0.8" />
+    <span class="val" data-for="band-overlap">0.80</span>
+    <label for="band-curve" class="justify-self-end text-[var(--muted)]">band curve</label>
+    <input id="band-curve" type="range" min="0.5" max="5" step="0.05" value="2" />
+    <span class="val" data-for="band-curve">2.00</span>
+    <label for="oct" class="justify-self-end text-[var(--muted)]">numOctaves</label>
+    <input id="oct" type="range" min="1" max="5" step="1" value="2" />
+    <span class="val" data-for="oct">2</span>
+  </fieldset>
+
+  <fieldset class="col-span-full contents">
+    <legend class="col-span-full mt-2 p-0 text-[11px] uppercase tracking-[0.1em] text-[var(--accent)]">channel seeds</legend>
+    <label for="seed-r" class="justify-self-end text-[var(--muted)]">red</label>
+    <input id="seed-r" type="range" min="0" max="100" step="1" value="89" />
+    <span class="val" data-for="seed-r">89</span>
+    <label for="seed-g" class="justify-self-end text-[var(--muted)]">green</label>
+    <input id="seed-g" type="range" min="0" max="100" step="1" value="89" />
+    <span class="val" data-for="seed-g">89</span>
+    <label for="seed-b" class="justify-self-end text-[var(--muted)]">blue</label>
+    <input id="seed-b" type="range" min="0" max="100" step="1" value="89" />
+    <span class="val" data-for="seed-b">89</span>
+  </fieldset>
+
+  <fieldset class="col-span-full contents">
+    <legend class="col-span-full mt-2 p-0 text-[11px] uppercase tracking-[0.1em] text-[var(--accent)]">color compression</legend>
+    <label for="levels" class="justify-self-end text-[var(--muted)]">levels/channel</label>
+    <input id="levels" type="range" min="2" max="8" step="1" value="6" />
+    <span class="val" data-for="levels">6</span>
+  </fieldset>
+
+  <fieldset class="col-span-full contents">
+    <legend class="col-span-full mt-2 p-0 text-[11px] uppercase tracking-[0.1em] text-[var(--accent)]">mix (feComposite arithmetic)</legend>
+    <label for="k1" class="justify-self-end text-[var(--muted)]">k1</label>
+    <input id="k1" type="range" min="-1" max="1" step="0.05" value="0.95" />
+    <span class="val" data-for="k1">0.95</span>
+    <label for="k2" class="justify-self-end text-[var(--muted)]">k2</label>
+    <input id="k2" type="range" min="-1" max="1" step="0.05" value="0.65" />
+    <span class="val" data-for="k2">0.65</span>
+    <label for="k3" class="justify-self-end text-[var(--muted)]">k3</label>
+    <input id="k3" type="range" min="-1" max="1" step="0.05" value="0.40" />
+    <span class="val" data-for="k3">0.40</span>
+    <label for="k4" class="justify-self-end text-[var(--muted)]">k4</label>
+    <input id="k4" type="range" min="-1" max="1" step="0.05" value="0" />
+    <span class="val" data-for="k4">0.00</span>
+  </fieldset>
+
+  <fieldset class="col-span-full contents">
+    <legend class="col-span-full mt-2 p-0 text-[11px] uppercase tracking-[0.1em] text-[var(--accent)]">animation</legend>
+    <span class="justify-self-end text-[var(--muted)]">play</span>
+    <div class="col-span-2 flex min-w-0 flex-wrap items-center gap-2.5">
+      <input id="animate" type="checkbox" checked />
+      <label class="whitespace-nowrap text-[var(--muted)]" for="animate">on</label>
+      <label class="whitespace-nowrap text-[var(--muted)]" for="speed">speed</label>
+      <input id="speed" type="range" min="1" max="80" step="1" value="8" class="min-w-[88px] flex-1" />
+      <span class="val min-w-[3ch]" data-for="speed">8</span>
+    </div>
+    <label for="anim-frame-count" class="justify-self-end text-[var(--muted)]">frames</label>
+    <input id="anim-frame-count" type="range" min="2" max="64" step="1" value="2" />
+    <span class="val" data-for="anim-frame-count">2</span>
+    <label for="anim-offset" class="justify-self-end text-[var(--muted)]">offset</label>
+    <input id="anim-offset" type="range" min="0" max="1" step="0.01" value="0.01" />
+    <span class="val" data-for="anim-offset">0.01</span>
+  </fieldset>
+
+  <div class="col-span-full flex items-center gap-2">
+    <button id="btn-reset" type="button" class="cursor-pointer border border-[#444] bg-[#222] px-2 py-1 text-[13px] text-[var(--fg)] hover:border-[var(--accent)]">reset</button>
+    <button id="btn-random-seeds" type="button" class="cursor-pointer border border-[#444] bg-[#222] px-2 py-1 text-[13px] text-[var(--fg)] hover:border-[var(--accent)]">random seeds</button>
+    <button id="btn-new-session" type="button" class="cursor-pointer border border-[#444] bg-[#222] px-2 py-1 text-[13px] text-[var(--fg)] hover:border-[var(--accent)]">new</button>
+  </div>
+</form>

@@ -1,0 +1,112 @@
+---
+const radialMaskHref =
+  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100' preserveAspectRatio='none'><radialGradient id='r' cx='50%' cy='50%' r='90%'><stop offset='0' stop-color='rgb(0,0,0)'/><stop offset='0.3' stop-color='rgb(90,90,90)'/><stop offset='0.7' stop-color='rgb(200,200,200)'/><stop offset='1' stop-color='rgb(255,255,255)'/></radialGradient><rect width='100' height='100' fill='url(%23r)'/></svg>";
+---
+
+<svg width="0" height="0" style="position:absolute">
+  <filter
+    id="dither-gray"
+    color-interpolation-filters="sRGB"
+    filterUnits="objectBoundingBox"
+    primitiveUnits="objectBoundingBox"
+    x="0"
+    y="0"
+    width="1"
+    height="1"
+  >
+    <feColorMatrix type="saturate" values="0" result="gray" />
+
+    <feTurbulence id="g-turb-fract" type="fractalNoise" baseFrequency="0.53" numOctaves="2" seed="89" x="0" y="0" width="1" height="1" result="g-noise-fract" />
+    <feTurbulence id="g-turb-elec" type="turbulence" baseFrequency="0.53" numOctaves="2" seed="89" x="0" y="0" width="1" height="1" result="g-noise-elec" />
+    <feComposite id="g-noise-mix" in="g-noise-fract" in2="g-noise-elec" operator="arithmetic" k1="0" k2="1" k3="0" k4="0" result="g-noise-low" />
+
+    <feTurbulence id="g-turb-fract-hi" type="fractalNoise" baseFrequency="1.32" numOctaves="2" seed="89" x="0" y="0" width="1" height="1" result="g-noise-fract-hi" />
+    <feTurbulence id="g-turb-elec-hi" type="turbulence" baseFrequency="1.32" numOctaves="2" seed="89" x="0" y="0" width="1" height="1" result="g-noise-elec-hi" />
+    <feComposite id="g-noise-mix-hi" in="g-noise-fract-hi" in2="g-noise-elec-hi" operator="arithmetic" k1="0" k2="1" k3="0" k4="0" result="g-noise-high" />
+
+    <feImage id="g-radial-img" href={radialMaskHref} x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="g-radial" />
+    <feColorMatrix id="g-fisheye-mask" in="g-radial" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0 0" result="g-mask" />
+
+    <feComposite in="g-noise-low" in2="g-mask" operator="arithmetic" k1="-1" k2="1" k3="0" k4="0" result="g-noise-low-part" />
+    <feComposite in="g-noise-high" in2="g-mask" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="g-noise-high-part" />
+    <feComposite in="g-noise-low-part" in2="g-noise-high-part" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="g-noise" />
+
+    <feComposite id="g-comp" in="gray" in2="g-noise" operator="arithmetic" k1=".95" k2=".65" k3=".4" k4="0" result="mixed" />
+    <feComponentTransfer in="mixed">
+      <feFuncR class="qfunc" type="discrete" tableValues="0 0.2 0.4 0.6 0.8 1" />
+      <feFuncG class="qfunc" type="discrete" tableValues="0 0.2 0.4 0.6 0.8 1" />
+      <feFuncB class="qfunc" type="discrete" tableValues="0 0.2 0.4 0.6 0.8 1" />
+    </feComponentTransfer>
+  </filter>
+
+  <filter
+    id="dither-rgb"
+    color-interpolation-filters="sRGB"
+    filterUnits="objectBoundingBox"
+    primitiveUnits="objectBoundingBox"
+    x="0"
+    y="0"
+    width="1"
+    height="1"
+  >
+    <feImage id="rgb-radial-img" href={radialMaskHref} x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="rgb-radial" />
+    <feColorMatrix id="rgb-fisheye-mask" in="rgb-radial" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0 0" result="rgb-mask" />
+
+    <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 1 0" result="r-gray" />
+    <feTurbulence id="r-turb-fract" type="fractalNoise" baseFrequency="0.53" numOctaves="2" seed="89" x="0" y="0" width="1" height="1" result="r-noise-fract" />
+    <feTurbulence id="r-turb-elec" type="turbulence" baseFrequency="0.53" numOctaves="2" seed="89" x="0" y="0" width="1" height="1" result="r-noise-elec" />
+    <feComposite id="r-noise-mix" in="r-noise-fract" in2="r-noise-elec" operator="arithmetic" k1="0" k2="1" k3="0" k4="0" result="r-noise-low" />
+    <feTurbulence id="r-turb-fract-hi" type="fractalNoise" baseFrequency="1.32" numOctaves="2" seed="89" x="0" y="0" width="1" height="1" result="r-noise-fract-hi" />
+    <feTurbulence id="r-turb-elec-hi" type="turbulence" baseFrequency="1.32" numOctaves="2" seed="89" x="0" y="0" width="1" height="1" result="r-noise-elec-hi" />
+    <feComposite id="r-noise-mix-hi" in="r-noise-fract-hi" in2="r-noise-elec-hi" operator="arithmetic" k1="0" k2="1" k3="0" k4="0" result="r-noise-high" />
+    <feComposite in="r-noise-low" in2="rgb-mask" operator="arithmetic" k1="-1" k2="1" k3="0" k4="0" result="r-noise-low-part" />
+    <feComposite in="r-noise-high" in2="rgb-mask" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="r-noise-high-part" />
+    <feComposite in="r-noise-low-part" in2="r-noise-high-part" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="r-noise" />
+    <feComposite id="r-comp" in="r-gray" in2="r-noise" operator="arithmetic" k1=".95" k2=".65" k3=".4" k4="0" result="r-mix" />
+    <feComponentTransfer in="r-mix" result="r-bin">
+      <feFuncR class="qfunc" type="discrete" tableValues="0 0.2 0.4 0.6 0.8 1" />
+      <feFuncG class="qfunc" type="discrete" tableValues="0 0.2 0.4 0.6 0.8 1" />
+      <feFuncB class="qfunc" type="discrete" tableValues="0 0.2 0.4 0.6 0.8 1" />
+    </feComponentTransfer>
+    <feColorMatrix in="r-bin" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r-layer" />
+
+    <feColorMatrix in="SourceGraphic" type="matrix" values="0 1 0 0 0  0 1 0 0 0  0 1 0 0 0  0 0 0 1 0" result="g-gray" />
+    <feTurbulence id="rgb-g-turb-fract" type="fractalNoise" baseFrequency="0.53" numOctaves="2" seed="89" x="0" y="0" width="1" height="1" result="rgb-g-noise-fract" />
+    <feTurbulence id="rgb-g-turb-elec" type="turbulence" baseFrequency="0.53" numOctaves="2" seed="89" x="0" y="0" width="1" height="1" result="rgb-g-noise-elec" />
+    <feComposite id="rgb-g-noise-mix" in="rgb-g-noise-fract" in2="rgb-g-noise-elec" operator="arithmetic" k1="0" k2="1" k3="0" k4="0" result="rgb-g-noise-low" />
+    <feTurbulence id="rgb-g-turb-fract-hi" type="fractalNoise" baseFrequency="1.32" numOctaves="2" seed="89" x="0" y="0" width="1" height="1" result="rgb-g-noise-fract-hi" />
+    <feTurbulence id="rgb-g-turb-elec-hi" type="turbulence" baseFrequency="1.32" numOctaves="2" seed="89" x="0" y="0" width="1" height="1" result="rgb-g-noise-elec-hi" />
+    <feComposite id="rgb-g-noise-mix-hi" in="rgb-g-noise-fract-hi" in2="rgb-g-noise-elec-hi" operator="arithmetic" k1="0" k2="1" k3="0" k4="0" result="rgb-g-noise-high" />
+    <feComposite in="rgb-g-noise-low" in2="rgb-mask" operator="arithmetic" k1="-1" k2="1" k3="0" k4="0" result="rgb-g-noise-low-part" />
+    <feComposite in="rgb-g-noise-high" in2="rgb-mask" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="rgb-g-noise-high-part" />
+    <feComposite in="rgb-g-noise-low-part" in2="rgb-g-noise-high-part" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="rgb-g-noise" />
+    <feComposite id="rgb-g-comp" in="g-gray" in2="rgb-g-noise" operator="arithmetic" k1=".95" k2=".65" k3=".4" k4="0" result="g-mix" />
+    <feComponentTransfer in="g-mix" result="g-bin">
+      <feFuncR class="qfunc" type="discrete" tableValues="0 0.2 0.4 0.6 0.8 1" />
+      <feFuncG class="qfunc" type="discrete" tableValues="0 0.2 0.4 0.6 0.8 1" />
+      <feFuncB class="qfunc" type="discrete" tableValues="0 0.2 0.4 0.6 0.8 1" />
+    </feComponentTransfer>
+    <feColorMatrix in="g-bin" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g-layer" />
+
+    <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 1 0 0  0 0 1 0 0  0 0 1 0 0  0 0 0 1 0" result="b-gray" />
+    <feTurbulence id="b-turb-fract" type="fractalNoise" baseFrequency="0.53" numOctaves="2" seed="89" x="0" y="0" width="1" height="1" result="b-noise-fract" />
+    <feTurbulence id="b-turb-elec" type="turbulence" baseFrequency="0.53" numOctaves="2" seed="89" x="0" y="0" width="1" height="1" result="b-noise-elec" />
+    <feComposite id="b-noise-mix" in="b-noise-fract" in2="b-noise-elec" operator="arithmetic" k1="0" k2="1" k3="0" k4="0" result="b-noise-low" />
+    <feTurbulence id="b-turb-fract-hi" type="fractalNoise" baseFrequency="1.32" numOctaves="2" seed="89" x="0" y="0" width="1" height="1" result="b-noise-fract-hi" />
+    <feTurbulence id="b-turb-elec-hi" type="turbulence" baseFrequency="1.32" numOctaves="2" seed="89" x="0" y="0" width="1" height="1" result="b-noise-elec-hi" />
+    <feComposite id="b-noise-mix-hi" in="b-noise-fract-hi" in2="b-noise-elec-hi" operator="arithmetic" k1="0" k2="1" k3="0" k4="0" result="b-noise-high" />
+    <feComposite in="b-noise-low" in2="rgb-mask" operator="arithmetic" k1="-1" k2="1" k3="0" k4="0" result="b-noise-low-part" />
+    <feComposite in="b-noise-high" in2="rgb-mask" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="b-noise-high-part" />
+    <feComposite in="b-noise-low-part" in2="b-noise-high-part" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="b-noise" />
+    <feComposite id="b-comp" in="b-gray" in2="b-noise" operator="arithmetic" k1=".95" k2=".65" k3=".4" k4="0" result="b-mix" />
+    <feComponentTransfer in="b-mix" result="b-bin">
+      <feFuncR class="qfunc" type="discrete" tableValues="0 0.2 0.4 0.6 0.8 1" />
+      <feFuncG class="qfunc" type="discrete" tableValues="0 0.2 0.4 0.6 0.8 1" />
+      <feFuncB class="qfunc" type="discrete" tableValues="0 0.2 0.4 0.6 0.8 1" />
+    </feComponentTransfer>
+    <feColorMatrix in="b-bin" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b-layer" />
+
+    <feBlend in="r-layer" in2="g-layer" mode="screen" result="rg" />
+    <feBlend in="rg" in2="b-layer" mode="screen" />
+  </filter>
+</svg>

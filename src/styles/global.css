@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #111;
+  --fg: #eee;
+  --muted: #888;
+  --accent: #6cf;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+select,
+button {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.img-pixel {
+  image-rendering: pixelated;
+}
+
+.img-gray {
+  filter: url(#dither-gray) grayscale(1);
+}
+
+.img-rgb {
+  filter: url(#dither-rgb);
+}
+
+.val {
+  min-width: 5ch;
+  text-align: right;
+  color: var(--accent);
+}

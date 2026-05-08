@@ -1,0 +1,19 @@
+---
+import Controls from "../components/Controls.astro";
+import DitherFilters from "../components/DitherFilters.astro";
+import PreviewGrid from "../components/PreviewGrid.astro";
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="rgb dither test">
+  <h1 class="mb-1 mt-0 text-[16px]">rgb-channel dither test</h1>
+  <p class="sub mb-6 mt-0 text-[var(--muted)]">
+    each channel dithered independently with its own noise seed, recolored, then screen-blended.
+  </p>
+  <DitherFilters />
+  <PreviewGrid />
+  <Controls />
+  <script>
+    import "../scripts/dither";
+  </script>
+</Base>
